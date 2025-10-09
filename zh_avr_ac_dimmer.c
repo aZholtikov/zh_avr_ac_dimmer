@@ -52,19 +52,19 @@ void zh_avr_ac_dimmer_isr_handler(void)
     switch (_init_config.zero_cross_port)
     {
     case AVR_PORTB:
-        if ((PINB & (1 << _init_config.zero_cross_gpio)) == 0)
+        if ((PINB & _init_config.zero_cross_gpio) == _init_config.zero_cross_gpio)
         {
             flag = true;
         }
         break;
     case AVR_PORTC:
-        if ((PINC & (1 << _init_config.zero_cross_gpio)) == 0)
+        if ((PINC & _init_config.zero_cross_gpio) == _init_config.zero_cross_gpio)
         {
             flag = true;
         }
         break;
     case AVR_PORTD:
-        if ((PIND & (1 << _init_config.zero_cross_gpio)) == 0)
+        if ((PIND & _init_config.zero_cross_gpio) == _init_config.zero_cross_gpio)
         {
             flag = true;
         }
