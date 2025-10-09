@@ -41,7 +41,7 @@ avr_err_t zh_avr_ac_dimmer_stop(void)
 
 avr_err_t zh_avr_ac_dimmer_set(uint8_t value)
 {
-    ZH_ERROR_CHECK(_dimmer_value <= 100, AVR_ERR_INVALID_ARG);
+    ZH_ERROR_CHECK(value <= 100, AVR_ERR_INVALID_ARG);
     _dimmer_value = value;
     return AVR_OK;
 }
